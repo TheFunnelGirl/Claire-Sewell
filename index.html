@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Foundation + Funnel Map — Antonia 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f6f4f1;
+    --cream-deep:#efeae2;
+    --dark:#3f3e3a;
+    --blush:#e59d92;
+    --blush-deep:#d4796c;
+    --gold:#b69033;
+    --olive:#7b784e;
+    --white:#fffdfb;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Montserrat', -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--cream); color:var(--dark); font-family:var(--sans); font-weight:400; line-height:1.65; font-size:16px; }
+  ::selection{background:var(--blush); color:var(--white);}
+  .wrap{max-width:920px; margin:0 auto; padding:0 32px;}
+  .wrap-wide{max-width:1080px; margin:0 auto; padding:0 32px;}
+  h1,h2,h3,h4{font-family:var(--serif); font-weight:600; letter-spacing:-0.01em;}
+  h1{font-size:clamp(2.2rem,5vw,3.4rem); line-height:1.1;}
+  h2{font-size:clamp(1.6rem,3vw,2.2rem); line-height:1.2;}
+  h3{font-size:1.35rem; line-height:1.3;}
+  p{margin-bottom:1rem;}
+  a{color:var(--olive);}
+  .eyebrow{ font-family:var(--sans); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:14px; display:block; }
+  .hero{ padding:110px 0 70px; text-align:center; }
+  .hero .eyebrow{margin:0 auto 22px;}
+  .hero h1{margin-bottom:20px;}
+  .hero .sub{font-size:1.15rem; color:#6b6a63; max-width:560px; margin:0 auto;}
+  .hero-prepared{margin-top:34px; font-size:.85rem; letter-spacing:.06em; color:#8b897f; font-style:italic; font-family:var(--serif);}
+  .scatter-pair{display:flex; gap:52px; justify-content:center; flex-wrap:wrap; margin-top:56px;}
+  .scatter-wrap{max-width:250px;}
+  .scatter-caption{margin-top:14px; font-size:.82rem; color:#8b897f; letter-spacing:.02em;}
+  section{padding:78px 0;}
+  .divider{ width:100%; height:1px; background:linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent); opacity:.5; }
+  .section-head{max-width:660px; margin-bottom:44px;}
+  .section-head p{color:#5c5b54;}
+  .gaps-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:8px;}
+  .gap-card{ background:var(--white); border:1px solid #e8e2d8; border-radius:4px; padding:24px 22px; position:relative; }
+  .gap-card::before{ content:""; position:absolute; top:0; left:0; width:3px; height:100%; background:var(--blush); }
+  .gap-card p{font-size:.92rem; margin:0; color:var(--dark);}
+  .callout{ background:var(--dark); color:var(--cream); padding:34px 38px; border-radius:4px; margin-top:36px; }
+  .callout p{color:#d9d6cc; margin-bottom:0; font-size:.98rem;}
+  .callout strong{color:var(--blush);}
+  .questions{ background:var(--white); border:1px solid #e8e2d8; border-radius:4px; padding:38px 40px; margin-top:8px; }
+  .questions ol{list-style:none; counter-reset:q;}
+  .questions li{ counter-increment:q; position:relative; padding-left:52px; margin-bottom:18px; font-family:var(--serif); font-size:1.15rem; color:var(--dark); }
+  .questions li:last-child{margin-bottom:0;}
+  .questions li::before{ content:counter(q); position:absolute; left:0; top:-2px; font-family:var(--sans); font-weight:700; font-size:.85rem; width:34px; height:34px; border-radius:50%; background:var(--cream-deep); color:var(--gold); display:flex; align-items:center; justify-content:center; }
+  .persona-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:8px;}
+  .persona{ background:var(--white); border:1px solid #e8e2d8; border-radius:4px; padding:30px 28px; }
+  .persona .tag{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--olive); font-weight:600;}
+  .persona h3{margin:8px 0 12px;}
+  .persona p{font-size:.94rem; color:#5c5b54; margin-bottom:0;}
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  .two-col .block h3{margin-bottom:10px;}
+  .two-col .block p{font-size:.95rem; color:#5c5b54;}
+  table{width:100%; border-collapse:collapse; margin-top:10px; font-size:.92rem;}
+  th{ text-align:left; font-family:var(--sans); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:700; padding:12px 16px; border-bottom:2px solid var(--gold); }
+  td{padding:14px 16px; border-bottom:1px solid #e8e2d8; vertical-align:top; color:var(--dark);}
+  tr:last-child td{border-bottom:none;}
+  .table-wrap{background:var(--white); border:1px solid #e8e2d8; border-radius:4px; overflow:hidden; margin-top:16px;}
+  .table-wrap table{margin-top:0;}
+  .table-wrap th{background:var(--cream-deep);}
+  .stack{counter-reset:stack; margin-top:20px;}
+  .stack-item{ counter-increment:stack; position:relative; padding:20px 26px 20px 68px; background:var(--white); border:1px solid #e8e2d8; border-radius:4px; margin-bottom:12px; }
+  .stack-item::before{ content:counter(stack); position:absolute; left:22px; top:20px; font-family:var(--serif); font-weight:700; font-size:1.3rem; color:var(--blush); }
+  .stack-item p{margin-bottom:0; font-size:.94rem;}
+  .stack-item strong{color:var(--olive);}
+  .identity-note{ background:var(--cream-deep); border-left:3px solid var(--olive); padding:22px 26px; font-size:.94rem; color:#4d4c46; border-radius:0 4px 4px 0; margin:20px 0 30px; }
+  .funnel-card{ background:var(--white); border:1px solid #e8e2d8; border-radius:6px; margin-bottom:24px; overflow:hidden; }
+  .funnel-head{padding:30px 34px; border-bottom:1px solid #e8e2d8;}
+  .funnel-letter{ display:inline-block; font-family:var(--serif); font-weight:700; font-size:.85rem; color:var(--white); background:var(--olive); width:30px; height:30px; border-radius:50%; text-align:center; line-height:30px; margin-right:12px; }
+  .funnel-head h3{display:inline; font-size:1.4rem;}
+  .funnel-head .idea{margin-top:14px; font-size:.95rem; color:#5c5b54;}
+  .funnel-temp{ display:inline-block; margin-top:12px; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:700; border:1px solid var(--gold); padding:4px 12px; border-radius:20px; }
+  .funnel-body{padding:6px 34px 30px;}
+  .funnel-sub{font-family:var(--serif); font-weight:600; font-size:1.05rem; margin:26px 0 6px; color:var(--dark);}
+  details{border-top:1px solid #e8e2d8; margin-top:14px;}
+  summary{ cursor:pointer; list-style:none; padding:16px 0; font-family:var(--sans); font-weight:600; font-size:.92rem; color:var(--dark); display:flex; justify-content:space-between; align-items:center; }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{ content:"+"; font-family:var(--serif); font-size:1.3rem; color:var(--gold); transition:transform .2s; }
+  details[open] summary::after{content:"–";}
+  .details-body{padding:4px 0 20px;}
+  .details-body p{font-size:.93rem; color:#4d4c46;}
+  .flow-line{ background:var(--cream-deep); border-radius:4px; padding:16px 20px; font-size:.88rem; color:var(--dark); margin:12px 0; font-family:var(--sans); }
+  .flow-line strong{color:var(--olive);}
+  .msg-bubble{ background:var(--white); border:1px solid #e0dace; border-left:3px solid var(--gold); border-radius:0 6px 6px 0; padding:12px 18px; margin:10px 0; font-size:.88rem; }
+  .msg-label{font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); font-weight:700; display:block; margin-bottom:4px;}
+  .post-label{font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--blush-deep); font-weight:700; display:block; margin-bottom:8px;}
+  .sample-post{ border-left:3px solid var(--blush); background:#fdf9f7; padding:16px 20px; margin:14px 0; font-size:.9rem; font-style:italic; color:#4d4c46; border-radius:0 4px 4px 0; }
+  .note-box{ background:#fbf3d9; border:1px solid #e6d391; border-radius:4px; padding:18px 22px; margin:16px 0; font-size:.9rem; color:#5c5228; }
+  .note-box strong{color:var(--dark);}
+  .phase-table td:first-child{font-weight:600; white-space:nowrap; width:190px; color:var(--olive); vertical-align:top;}
+  .fix-tag{ display:inline-block; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; font-weight:700; background:var(--blush); color:var(--white); padding:2px 8px; border-radius:10px; margin-left:8px; }
+  .lead-arrow{ text-align:center; font-family:var(--serif); font-size:1.4rem; color:var(--gold); margin:14px 0; }
+  .ladder-table td:nth-child(3){font-family:var(--serif); font-weight:600; color:var(--olive);}
+  .ladder-parked{color:#a09e93; font-style:italic;}
+  .closing{ background:var(--dark); color:var(--cream); padding:90px 0; text-align:center; margin-top:20px; }
+  .closing .eyebrow{color:var(--blush);}
+  .closing h2{color:var(--white); margin-bottom:22px;}
+  .closing p{color:#c9c6bb; max-width:600px; margin:0 auto 16px;}
+  .closing .cta{ display:inline-block; margin-top:28px; background:var(--blush); color:var(--white); font-family:var(--sans); font-weight:600; font-size:.95rem; letter-spacing:.03em; padding:16px 42px; border-radius:30px; text-decoration:none; transition:background .2s; }
+  .closing .cta:hover{background:var(--blush-deep);}
+  footer{text-align:center; padding:34px 0; font-size:.8rem; color:#a09e93; letter-spacing:.05em;}
+
+  .funnel-section{margin-bottom:70px;}
+  .funnel-section:last-child{margin-bottom:0;}
+  .funnel-intro{background:var(--white); border:1px solid #e8e2d8; border-radius:6px; padding:30px 34px; margin-bottom:6px;}
+  .funnel-intro p{font-size:.95rem; color:#5c5b54; margin-top:14px; margin-bottom:0;}
+  .stage-timeline{margin-top:0;}
+  .stage-block{display:grid; grid-template-columns:64px 1fr; gap:0; position:relative;}
+  .stage-num-col{display:flex; flex-direction:column; align-items:center; padding-top:34px;}
+  .stage-num{ width:40px; height:40px; border-radius:50%; background:var(--dark); color:var(--cream); font-family:var(--serif); font-weight:700; font-size:1.1rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .stage-line{width:2px; flex:1; background:#e0dace; margin-top:8px; min-height:20px;}
+  .stage-content{padding:26px 0 10px 26px;}
+  .stage-name{font-size:1.3rem; margin-bottom:2px;}
+  .stage-tagline{font-size:.85rem; color:var(--gold); font-weight:600; letter-spacing:.03em; margin-bottom:12px;}
+  .stage-desc{font-size:.94rem; color:#4d4c46; margin-bottom:18px;}
+  .sub-block{background:var(--white); border:1px solid #e8e2d8; border-radius:4px; padding:18px 22px; margin-bottom:14px;}
+  .sub-block h5{font-family:var(--sans); font-weight:700; font-size:.85rem; color:var(--olive); margin-bottom:8px;}
+  .sub-block p{font-size:.9rem; color:#4d4c46; margin-bottom:0;}
+  .sub-block p + p{margin-top:8px;}
+  .stage-goal-box{background:var(--cream-deep); border-left:3px solid var(--gold); border-radius:0 4px 4px 0; padding:14px 20px; margin-top:6px; font-size:.9rem; color:var(--dark);}
+  .stage-goal-box strong{color:var(--olive);}
+  .stage-signals{font-size:.78rem; color:#a09e93; letter-spacing:.02em; margin-top:10px; font-style:italic;}
+  @media(max-width:760px){
+    .gaps-grid, .persona-grid, .two-col{grid-template-columns:1fr;}
+    .hero{padding:80px 0 60px;}
+    section{padding:56px 0;}
+    .funnel-head, .funnel-body{padding-left:22px; padding-right:22px;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Prepared by Antonia 2.0</span>
+    <h1>Your Foundation<br>+ Funnel Map</h1>
+    <p class="sub">Everything you have, organized into one system where every road leads to The Frequency.</p>
+    <p class="hero-prepared">For Claire Sewell</p>
+
+    <div class="scatter-pair">
+      <div class="scatter-wrap">
+        <svg viewBox="0 0 220 220" width="100%" role="img" aria-label="A diagram showing scattered lines radiating outward with no destination">
+          <circle cx="110" cy="110" r="5" fill="#b69033"/>
+          <g stroke="#e59d92" stroke-width="1.6" fill="none" opacity="0.85">
+            <path d="M110,110 C90,80 60,65 20,55" stroke-dasharray="4 5"/>
+            <path d="M110,110 C130,75 165,55 200,40" stroke-dasharray="4 5"/>
+            <path d="M110,110 C85,130 50,138 15,132" stroke-dasharray="4 5"/>
+            <path d="M110,110 C140,130 175,132 205,155" stroke-dasharray="4 5"/>
+            <path d="M110,110 C100,150 80,175 55,195" stroke-dasharray="4 5"/>
+            <path d="M110,110 C130,160 155,180 180,192" stroke-dasharray="4 5"/>
+          </g>
+          <g fill="#e59d92">
+            <circle cx="20" cy="55" r="3"/><circle cx="200" cy="40" r="3"/><circle cx="15" cy="132" r="3"/>
+            <circle cx="205" cy="155" r="3"/><circle cx="55" cy="195" r="3"/><circle cx="180" cy="192" r="3"/>
+          </g>
+        </svg>
+        <p class="scatter-caption">Right now, effort is going everywhere. Nothing is accumulating upward.</p>
+      </div>
+      <div class="scatter-wrap">
+        <svg viewBox="0 0 220 220" width="100%" role="img" aria-label="A single arrow pointing straight up through three ascending points">
+          <line x1="110" y1="205" x2="110" y2="35" stroke="#3f3e3a" stroke-width="1.6"/>
+          <polygon points="110,18 100,38 120,38" fill="#b69033"/>
+          <circle cx="110" cy="180" r="6" fill="#e59d92"/>
+          <circle cx="110" cy="120" r="6" fill="#7b784e"/>
+          <circle cx="110" cy="65" r="6" fill="#b69033"/>
+        </svg>
+        <p class="scatter-caption">This funnel map turns that into one direction: up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ============ PART 1: FOUNDATION ============ -->
+<section id="gaps">
+  <div class="wrap">
+    <span class="eyebrow">Part One — Foundation</span>
+    <div class="section-head">
+      <h2>Where things stand right now</h2>
+      <p>Everything below is fixable on its own. Together, it explains why strong content and strong offers aren't turning into revenue yet.</p>
+    </div>
+
+    <div class="gaps-grid">
+      <div class="gap-card"><p>Your positioning isn't clear. A visitor can't answer "what is she?" and that undefined middle costs trust before anything else gets a chance to land.</p></div>
+      <div class="gap-card"><p>Your Instagram bio doesn't speak to your dream client. It doesn't tell her she's found the right person.</p></div>
+      <div class="gap-card"><p>Your LinkedIn has the same problem, on your biggest and fastest-growing audience.</p></div>
+      <div class="gap-card"><p>Your posts carry no invitation. No comment prompt, no save prompt, no next step. Engagement happens and goes nowhere.</p></div>
+      <div class="gap-card"><p>Your link in bio is confusing. Too many doors, no clear place to start.</p></div>
+      <div class="gap-card"><p>Your offers exist but don't stack. There's no visible path from one to the next.</p></div>
+      <div class="gap-card"><p>Nothing currently connects your offers to each other.</p></div>
+      <div class="gap-card"><p>Nothing connects your messaging across platforms. Instagram, LinkedIn, and email read like three different businesses.</p></div>
+      <div class="gap-card"><p>There are no calls to action anywhere. People land on your page with no idea what they're supposed to do next.</p></div>
+    </div>
+
+    <div class="callout">
+      <p><strong>Worth saying plainly before anything else:</strong> none of what follows works on its own. The best-built funnel does nothing if it isn't spoken about consistently. This funnel map fixes the structure. The structure only works if it's actually shown to people, on purpose, again and again.</p>
+    </div>
+  </div>
+</section>
+
+<section id="questions" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Before anything gets built</h2>
+      <p>Everything in this document depends on the answers to four questions. If these aren't completely clear, no strategy and no amount of technical setup will convert, because everything downstream sits on top of the answer.</p>
+    </div>
+    <div class="questions">
+      <ol>
+        <li>Who is your dream client?</li>
+        <li>Where do you find her? Instagram, YouTube, LinkedIn?</li>
+        <li>What attracts her into your world?</li>
+        <li>What result or transformation does she actually get from you?</li>
+      </ol>
+    </div>
+    <p style="margin-top:20px; font-size:.94rem; color:#5c5b54;">This isn't a formality before the real work starts. This is the real work. Get it wrong, and everything built afterward sits on the wrong foundation, however well it's designed.</p>
+  </div>
+</section>
+
+<section id="dream-client">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Your dream client</h2>
+      <p>You're speaking to two people, not one, and both need to hear themselves directly in your content rather than being folded into one generic message.</p>
+    </div>
+    <div class="persona-grid">
+      <div class="persona">
+        <span class="tag">Persona One</span>
+        <h3>The almost-there woman</h3>
+        <p>She already knows something needs to shift. She's read the books, she follows the right accounts, she's tried therapy or another coach. She's aware of the problem and unsure of the solution. She's actively looking. She just hasn't found the right door yet.</p>
+      </div>
+      <div class="persona">
+        <span class="tag">Persona Two</span>
+        <h3>The silently drowning achiever</h3>
+        <p>Externally capable, the one everyone else leans on. Internally overloaded, but she doesn't know that yet. She thinks she's "just an overthinker," "just stressed," "just like this." She isn't looking for help. Your content has to find her first.</p>
+      </div>
+    </div>
+    <p style="margin-top:24px; font-size:.94rem; color:#5c5b54;">If your messaging only ever speaks to one of them, the other feels invisible and quietly disengages. It's also why educational content on its own isn't enough &mdash; teaching a concept speaks past both of them unless it's anchored in language one of them would recognize as her own internal voice.</p>
+  </div>
+</section>
+
+<section id="positioning">
+  <div class="wrap">
+    <div class="two-col">
+      <div class="block">
+        <span class="eyebrow">Positioning</span>
+        <h3>Who you are, in one line</h3>
+        <p>A reader needs to land on your bio and immediately think "I'm a leader in my business, this is for me," without having to guess what you actually do.</p>
+        <p>The direction worth building toward: <strong>self leadership coach</strong>. Not claiming "business coach," since that isn't quite you, but not leaving the answer blank either &mdash; which is what's actually costing you clarity right now across your bio, your sales pages, and your freebie pages.</p>
+      </div>
+      <div class="block">
+        <span class="eyebrow">Signature Framework</span>
+        <h3>Claim the A.L.I.V.E. Method</h3>
+        <p>You already have a framework. It appears nowhere in your content right now. This needs to be claimed and repeated everywhere.</p>
+        <p>Frameworks build trust before a single word of convincing happens. Most people privately believe their situation is too unique for anyone to help them. A named, structured method counters that directly: there are steps, the steps are known, and following them gets someone a result close to guaranteed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="talk">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How to talk to your dream client</h2>
+      <p>Every piece of content you send out needs three things present. Missing any one of them is the difference between content that gets seen and content that quietly disappears.</p>
+    </div>
+
+    <h3 style="margin-top:10px;">1. The hook</h3>
+    <p style="font-size:.94rem; color:#5c5b54;">The first line of a post, the subject of an email, the opening seconds of a reel. Its only job is to make someone stop and open a loop their brain needs closed.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Type</th><th>Example</th></tr>
+        <tr><td>Curiosity gap</td><td>"The thing stealing your peace isn't your workload, and it's probably sitting beside you right now."</td></tr>
+        <tr><td>Result and reframe</td><td>"She didn't need better time management. She needed to stop managing her entire life like an emergency."</td></tr>
+        <tr><td>Counterintuitive</td><td>"Being the capable woman is probably the reason you feel so exhausted."</td></tr>
+      </table>
+    </div>
+
+    <h3 style="margin-top:44px;">2. The story</h3>
+    <p style="font-size:.94rem; color:#5c5b54;">Story creates emotional connection and positions your offer as the obvious next step, because it speaks to feeling instead of logic. The shape: you were where she is now, you hit a wall, you found the breakthrough, your life changed, now you're here for her.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Type</th><th>What it does</th><th>Example</th></tr>
+        <tr><td>Origin story</td><td>Foundational trust</td><td>"The Day I Realized Success Had Cost Me My Aliveness": the cafe on holiday, mentally planning next Tuesday.</td></tr>
+        <tr><td>Epiphany moment</td><td>The exact instant it changed</td><td>"The Dishwasher Changed the Way I Saw My Life": realizing it was never about the plates.</td></tr>
+        <tr><td>Parable</td><td>Repeatable, used everywhere</td><td>"The Woman Carrying the Backpack": one small brick at a time, until the weight is unbearable.</td></tr>
+      </table>
+    </div>
+    <p style="font-size:.88rem; color:#8b897f; margin-top:10px;">These three are illustrations of the shape. Tell your own version, in your own words.</p>
+    <p style="font-size:.94rem; color:#5c5b54; margin-top:14px;"><strong>Why this matters:</strong> a story bypasses the skeptical, logical mind that facts alone get filtered through. She isn't being told what to think, she's watching herself in your story, which is a completely different kind of persuasion. By the time the story ends, the offer doesn't feel like a pitch. It feels like the obvious next chapter in something she already recognizes as her own.</p>
+
+    <h3 style="margin-top:44px;">3. The offer, stacked</h3>
+    <p style="font-size:.94rem; color:#5c5b54;">Present each piece separately, put a value on it, add it up, then reveal the real price. The buyer watches the value accumulate before she ever sees the number. Here's how this looks with your own offers, building toward The Frequency:</p>
+    <div class="stack">
+      <div class="stack-item"><p><strong>Present the core product.</strong> "The Frequency: twelve months inside the space where you actually practice everything you're learning. Community, embodiment work, ongoing access to me. On its own, that's £3,500."</p></div>
+      <div class="stack-item"><p><strong>Add a fast action bonus.</strong> "Say yes today, and your foundation month, Becoming Aligned, is included. Normally £599."</p></div>
+      <div class="stack-item"><p><strong>Keep stacking.</strong> "One private 1:1 with me, normally £400, £250 as part of this. Plus Awaken Your Feminine Fire, normally £222, included."</p></div>
+      <div class="stack-item"><p><strong>Float the fake price.</strong> "Bought separately, that's £4,571."</p></div>
+      <div class="stack-item"><p><strong>Reveal the real price.</strong> "Today, it's £3,500, the same as Frequency alone. Everything else comes with it." Then a real guarantee, then real scarcity: an actual number of spots.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ladder-explain">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The value ladder</h2>
+      <p>A value ladder is a sequence of offers that rise in price and commitment. The point isn't organizing what's for sale, it's deliberately moving someone upward, deepening the relationship at each step, and increasing what she's worth to your business over the full relationship, not one purchase.</p>
+      <p>Here's why it matters financially: whoever can afford to spend the most to win a customer wins the market. A business with one offer can only justify spending £10 to acquire someone. A business with a full ladder can justify £100 or more for the same person, because it knows, from real evidence, that she's likely to ascend to £3,000 or £5,000 over time. The ladder is what makes higher spend, and faster growth, safe rather than reckless.</p>
+      <p style="font-style:italic; color:#8b897f;">Your own ladder, fully built with every current decision, is at the end of this document.</p>
+    </div>
+
+    <h3>Upsells and downsells: how this can look</h3>
+    <p style="font-size:.94rem; color:#5c5b54;">Immediately after a purchase, while she's still in a "yes" mindset, one offer that enhances what she just bought. Here's how this can look, on Awaken Your Feminine Fire:</p>
+    <div class="flow-line">She buys Feminine Fire, £222. Right after: <strong>"A private 1:1 with me is normally £400. Since you just said yes to this, it's £250 today only."</strong></div>
+    <div class="flow-line">She says yes: <strong>"Perfect. This is a taste of what it's like to work with me directly, and it deepens naturally into the Frequency membership when you're ready."</strong></div>
+    <div class="flow-line">She says no: a downsell, not a discount on the same thing, a different offer: <strong>"Keep an eye on your inbox, something for Feminine Fire members only is coming."</strong> Folds her into a bonus toward Becoming Aligned instead.</div>
+  </div>
+</section>
+
+<section id="character">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Your magnetic character</h2>
+      <p>This is about building real trust and loyalty online, not just visibility. There are different types of character an audience can connect with. For you, two apply.</p>
+    </div>
+
+    <div class="identity-note">
+      <strong>The leader</strong>, who has already achieved the result the audience wants, and <strong>the adventurer</strong>, who is still on the path and invites the audience to walk it with her.<br><br>
+      You're already living as the leader, but a forced one, not a chosen one. You're the person everyone leans on, the one nothing gets done without, and it's costing you. Underneath that is a real ache to become more of an adventurer in your own life: finally on your own unfolding path instead of managing everyone else's, allowed to not have the answer for once. That gap is the emotional engine your offer already runs on.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Element</th><th>What it does</th><th>Your material</th></tr>
+        <tr><td>Backstory</td><td>Creates "yeah, me too"</td><td>Years of being the capable one, checking your phone the second you wake, replaying conversations in the shower</td></tr>
+        <tr><td>Specific scenes</td><td>Makes her feel caught</td><td>Coordinating civilization from the sofa "like a tiny exhausted emperor"</td></tr>
+        <tr><td>Honest contradictions</td><td>Builds real trust</td><td>Resenting the people you over-function for, while needing them to need you</td></tr>
+        <tr><td>A clear stance</td><td>Gives people something to agree with strongly</td><td>"You cannot think your way into peace while your nervous system is still living like everything is urgent."</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:16px; font-size:.9rem; color:#8b897f;">This isn't a fake persona. It's the real you, with true, specific pieces of your life chosen on purpose and repeated consistently everywhere. The same person has to show up in every touchpoint, or the trust built in one place gets undercut in another.</p>
+  </div>
+</section>
+
+<section id="emails">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Email sequences</h2>
+      <p>You need two distinct sequences: one that onboards someone the moment she opts in, and one that keeps your whole list warm indefinitely after that.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Email</th><th>Job</th><th>Subject idea</th></tr>
+        <tr><td>1</td><td>Set the stage. Welcome her in, set expectations, tease what's coming.</td><td>"You're in — here's what's next"</td></tr>
+        <tr><td>2</td><td>Open at the hardest moment. Start mid-crisis, end on a question that pulls her into email 3.</td><td>"The moment everything got too heavy"</td></tr>
+        <tr><td>3</td><td>The breakthrough. The moment everything changed for you.</td><td>"The thing that changed everything for me"</td></tr>
+        <tr><td>4</td><td>What she hadn't considered. Surface value in the offer she wouldn't have seen alone.</td><td>"What you actually get, that I haven't told you yet"</td></tr>
+        <tr><td>5</td><td>The offer. Bring it together, give her a real reason to act now.</td><td>"Here's the next step"</td></tr>
+      </table>
+    </div>
+
+    <h3 style="margin-top:44px;">Keeping the list warm after the sequence ends</h3>
+    <p style="font-size:.94rem; color:#5c5b54;">Your newsletter isn't a diary, a dumping ground, or a constant pitch. It's the tool that builds belief over time, so that by the time an offer shows up, it feels like the obvious next step instead of a sales email. Weekly is the ideal cadence. Bi-weekly is still solid. Monthly is the bare minimum to stay relevant.</p>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Type</th><th>Purpose</th></tr>
+        <tr><td>Educational</td><td>Teach something useful while positioning your method. Enough to create "I need more of this," never so much that she never needs to buy.</td></tr>
+        <tr><td>Storytelling</td><td>Build emotional connection. The story is never really about you, it's about what she sees in herself through it.</td></tr>
+        <tr><td>Thought leadership</td><td>Position you as someone with a real point of view. This performs best when you say what others are too careful to say.</td></tr>
+        <tr><td>Behind the scenes</td><td>Increase intimacy. Share decisions, experiments, wins, and mistakes, not just polished outcomes.</td></tr>
+        <tr><td>Conversion</td><td>Drive a sale without feeling pushy. Pain, then possibility, then proof, then the offer.</td></tr>
+      </table>
+    </div>
+
+    <p style="font-size:.94rem; color:#5c5b54; margin-top:22px;"><strong>The structure that works inside each one:</strong> a subject line built on curiosity, pain, or a specific promise. Preview text that extends the hook rather than repeating it. An opening line in the first two or three sentences that creates real tension. A body that's short, spaced out, and conversational. One single clear call to action, never two competing ones. A postscript, which is one of the most-read parts of any email, used for a bonus, an insight, or a final nudge.</p>
+
+    <div class="note-box">
+      <strong>The 90/10 rule.</strong> Ninety percent of every send is story, observation, or something that actually happened that day. Ten percent is the offer. Write about the real thing first, then bridge it naturally into what you're selling. A newsletter that only ever emails when there's something to sell trains people to stop opening it.
+    </div>
+
+    <p style="font-size:.9rem; color:#8b897f; margin-top:16px;">Style notes: short paragraphs, real space on the page, personality on the page, written the way you'd actually talk to one person. Never polished or corporate. Your magnetic character has to come through in every send, or the emails stop doing the work of building the relationship.</p>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ============ PART 2: FUNNEL MAP ============ -->
+<section id="why-two">
+  <div class="wrap">
+    <span class="eyebrow">Part Two — Your Funnel Map</span>
+    <div class="section-head">
+      <h2>Two funnels, not more</h2>
+      <p>Every other offer you have is real and valuable, but giving each one its own funnel is what created the confusion this whole map exists to fix. So the system is deliberately narrow: two funnels, two different ways in, and everything else folded in as a bonus or an order bump rather than a separate path competing for attention.</p>
+    </div>
+    <svg viewBox="0 0 600 200" width="100%" style="max-width:640px; display:block; margin:30px auto 0;" role="img" aria-label="Two separate paths converging into one point, with The Frequency labeled beyond it">
+      <g stroke-width="1.8" fill="none">
+        <path d="M20,55 C160,55 280,95 380,100" stroke="#e59d92"/>
+        <path d="M20,150 C160,150 280,110 380,100" stroke="#b69033"/>
+      </g>
+      <circle cx="380" cy="100" r="7" fill="#3f3e3a"/>
+      <text x="20" y="42" font-family="Montserrat" font-size="12" fill="#e59d92">Funnel 1 &middot; lead magnet, cold</text>
+      <text x="20" y="168" font-family="Montserrat" font-size="12" fill="#b69033">Funnel 2 &middot; the challenge, cold</text>
+      <text x="400" y="105" font-family="Playfair Display" font-size="16" font-weight="600" fill="#3f3e3a">The Frequency</text>
+    </svg>
+    <div class="note-box" style="max-width:640px; margin-left:auto; margin-right:auto;">
+      <strong>What happened to everything else:</strong> Turned On and Turned Up now lives inside Funnel 1's order stack, as a bonus rather than its own product. Empowered Boundaries Masterclass becomes Funnel 2's order bump. 10 Steps to Self Belief becomes Funnel 1's order bump. Nothing is wasted, it's all still working, just not competing for its own audience anymore.
+    </div>
+  </div>
+</section>
+
+<section id="stages-explainer" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The six stages each funnel moves through</h2>
+      <p>Both funnels below follow the same six stages. Not every funnel fills every stage the same way, and where a stage merges into the next, that's called out directly rather than forced into a shape it doesn't fit.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="phase-table">
+        <tr><td>1. Attention</td><td>A stranger notices you for the first time. She isn't ready for an offer yet, she just stops scrolling.</td></tr>
+        <tr><td>2. Entry</td><td>She raises her hand, either with her email or with a purchase, depending on the funnel.</td></tr>
+        <tr><td>3. Trust</td><td>Repeated, valuable contact that makes you feel like someone who already understands her world.</td></tr>
+        <tr><td>4. Conversion</td><td>The moment she pays for the funnel's core offer.</td></tr>
+        <tr><td>5. Ascension</td><td>What happens after that purchase, so the relationship keeps deepening instead of stopping.</td></tr>
+        <tr><td>6. Retention</td><td>Staying in her life long term, so she either keeps ascending or comes back around when she's ready.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="funnels" style="padding-top:0;">
+  <div class="wrap-wide">
+
+    <!-- ================= FUNNEL 1 ================= -->
+    <div class="funnel-section">
+      <div class="funnel-intro">
+        <span class="funnel-letter">1</span><h3>The lead magnet funnel</h3>
+        <span class="funnel-temp">Cold traffic, ManyChat-first</span>
+        <p>Starts with a fast, low-leverage freebie, then pivots inside the same chat toward Overwhelm to Overflow, the real trust-building asset. From there, one continuous path: Feminine Fire, a genuine 1:1 with you, and an application into The Frequency.</p>
+      </div>
+
+      <div class="stage-timeline">
+
+        <div class="stage-block">
+          <div class="stage-num-col"><div class="stage-num">1</div><div class="stage-line"></div></div>
+          <div class="stage-content">
+            <h4 class="stage-name">Attention</h4>
+            <p class="stage-tagline">A fast, low-leverage freebie</p>
+            <p class="stage-desc">These are examples of the shape, not the final list: The Responsible Woman Test, Do You Secretly Carry Everything, Why Can't I Switch Off.</p>
+            <div class="sub-block"><h5>Post idea</h5><p style="font-style:italic;">"I don't think most women realize how much they're carrying, because it's invisible. Nobody asked you to carry all of that, but somewhere along the way it became your job. Comment [KEYWORD] and I'll send you the checklist."</p></div>
+            <div class="stage-goal-box"><strong>Stage goal:</strong> she comments because she feels recognized by the exact keyword, not sold to.</div>
+            <p class="stage-signals">comments, saves</p>
+          </div>
+        </div>
+
+        <div class="stage-block">
+          <div class="stage-num-col"><div class="stage-num">2</div><div class="stage-line"></div></div>
+          <div class="stage-content">
+            <h4 class="stage-name">Entry</h4>
+            <p class="stage-tagline">The full ManyChat flow, ending inside Overwhelm to Overflow</p>
+            <p class="stage-desc">One continuous conversation, not two separate exchanges. The pivot toward Overwhelm to Overflow happens inside the same chat, not in a later, disconnected message.</p>
+            <div class="sub-block">
+              <h5>The flow, step by step</h5>
+              <p><strong>1.</strong> "Hey, just confirming, you're looking for [freebie]?" &rarr; Yes please.</p>
+              <p><strong>2.</strong> "Great, what's your email?"</p>
+              <p><strong>3.</strong> "Amazing, what's your first name?" &rarr; tagged, so ManyChat itself shows who engaged with which freebie.</p>
+              <p><strong>No response &rarr; 20-minute delay &rarr;</strong> "Hey, still there? Pop your email below and I'll send you the link" + first name asked again.</p>
+              <p><strong>On response:</strong> the freebie is delivered.</p>
+              <p><strong>12-hour delay &rarr;</strong> a check-in on the specific freebie ("how many of these actually landed for you") that also starts the pivot.</p>
+              <p><strong>Shortly after:</strong> "I made this masterclass, it's genuinely where I was, watch it" &rarr; Overwhelm to Overflow link.</p>
+            </div>
+            <div class="sub-block"><h5>The landing page</h5><p>She watches the class. Order bump sits right there: 10 Steps to Self Belief, £29 instead of £55.</p></div>
+            <div class="stage-goal-box"><strong>Stage goal:</strong> one continuous conversation carries her from a fast freebie into the real trust-building asset, with no drop-off in between.</div>
+            <p class="stage-signals">email opt-ins, video watch-through, order bump take rate</p>
+          </div>
+        </div>
+
+        <div class="stage-block">
+          <div class="stage-num-col"><div class="stage-num">3</div><div class="stage-line"></div></div>
+          <div class="stage-content">
+            <h4 class="stage-name">Trust</h4>
+            <p class="stage-tagline">Seven emails, one of them pure value with no ask at all</p>
+            <div class="table-wrap">
+              <table>
+                <tr><th>#</th><th>Subject idea</th><th>Content</th><th>CTA</th></tr>
+                <tr><td>1</td><td>"Here's the class, and what's coming"</td><td>Deliver the video again, set expectations for the week ahead</td><td>Watch the class</td></tr>
+                <tr><td>2</td><td>"The year I made £5.50 an hour"</td><td>Your origin story, told as a scene, not a lesson</td><td>None forced</td></tr>
+                <tr><td>3</td><td>"What actually changed everything"</td><td>The epiphany, the moment the shift happened</td><td>None forced</td></tr>
+                <tr><td>4</td><td>"Put your headphones on for this one"</td><td>Pure value, no ask. The 21-Minute Identity Shift audio, delivered in your existing voice</td><td>None. This one gives, it doesn't ask</td></tr>
+                <tr><td>5</td><td>Built around a specific result</td><td>A testimonial, minimal commentary</td><td>None forced</td></tr>
+                <tr><td>6</td><td>"I don't have time for this"</td><td>Names the real objections directly, time and money, softened with story</td><td>None forced</td></tr>
+                <tr><td>7</td><td>"Here's your next step"</td><td>The offer</td><td>Awaken Your Feminine Fire</td></tr>
+              </table>
+            </div>
+            <div class="stage-goal-box"><strong>Stage goal:</strong> by email 7, the offer feels like the obvious next chapter, not a pitch dropped on a warm list.</div>
+            <p class="stage-signals">opens, replies, audio plays</p>
+          </div>
+        </div>
+
+        <div class="stage-block">
+          <div class="stage-num-col"><div class="stage-num">4</div><div class="stage-line"></div></div>
+          <div class="stage-content">
+            <h4 class="stage-name">Conversion</h4>
+            <p class="stage-tagline">Feminine Fire, sold as a stack, not a standalone product</p>
+            <p class="stage-desc">Present each piece separately, then reveal one price, rather than offering Feminine Fire alone.</p>
+            <div class="sub-block">
+              <h5>The stack</h5>
+              <p><strong>Core:</strong> Awaken Your Feminine Fire, 30 days of audio, normally £222.</p>
+              <p><strong>Bonus:</strong> Turned On and Turned Up included, normally £111 on its own.</p>
+              <p><strong>Real price:</strong> the stacked total, revealed once, after the value has already been built up.</p>
+            </div>
+            <div class="stage-goal-box"><strong>Stage goal:</strong> a real paid commitment that already feels generous, not the final destination.</div>
+            <p class="stage-signals">purchases</p>
+          </div>
+        </div>
+
+        <div class="stage-block">
+          <div class="stage-num-col"><div class="stage-num">5</div><div class="stage-line"></div></div>
+          <div class="stage-content">
+            <h4 class="stage-name">Ascension</h4>
+            <p class="stage-tagline">The 1:1, a genuine taste of Frequency</p>
+            <p class="stage-desc">Shown once, immediately at checkout, while she's still in a yes mindset.</p>
+            <div class="sub-block"><h5>The offer</h5><p>"A private session with me is normally £400. Since you just said yes to this, it's £250 today only." The call's job is twofold: nail her specific pattern, and give her a real, felt preview of what Frequency actually is, not just tell her about it.</p></div>
+            <div class="stage-goal-box"><strong>Stage goal:</strong> she leaves the call already knowing what Frequency feels like, not just what it costs.</div>
+            <p class="stage-signals">1:1 bookings, calls completed</p>
+          </div>
+        </div>
+
+        <div class="stage-block">
+          <div class="stage-num-col"><div class="stage-num">6</div></div>
+          <div class="stage-content">
+            <h4 class="stage-name">Retention</h4>
+            <p class="stage-tagline">Two branches, not one generic list</p>
+            <div class="sub-block"><h5>Took the 1:1</h5><p>When she joins The Frequency, Becoming Aligned is included free, the reward for a path where she's already proven twice that she'll act and invest. This isn't standing forever, it's tied to the 1:1 call itself: valid if she joins Frequency within 30 days of that session, while the call, and the preview of Frequency it gave her, is still fresh.</p></div>
+            <div class="sub-block"><h5>Feminine Fire only, no 1:1</h5><p>Moved onto a dedicated, Frequency-specific nurture track, not the general newsletter rotation. This track does three things the general list doesn't: names Frequency specifically and often, not just occasionally; explains what Frequency actually looks like week to week, since she's never had that laid out for her the way a 1:1 taker has; and includes a standing, no-pressure invitation to a short "is this the right season" call, so there's still a real door into a conversation even without the 1:1 purchase.</p></div>
+            <div class="stage-goal-box"><strong>Stage goal:</strong> nobody who's already spent money with you gets treated like a cold subscriber again.</div>
+            <p class="stage-signals">Frequency applications, segment engagement</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= FUNNEL 2 ================= -->
+    <div class="funnel-section">
+      <div class="funnel-intro">
+        <span class="funnel-letter">2</span><h3>The challenge funnel</h3>
+        <span class="funnel-temp">Cold traffic, direct to checkout</span>
+        <p>A low-ticket, evergreen paid challenge, working title only: "7 Days to Feel More Alive," recorded new so it's clearly distinct from her existing "3 Days to Feel More Life." £14, one video or audio a day with a single action item, self-paced from the moment she buys. From there: Becoming Aligned, then a graduate-rate path into The Frequency.</p>
+      </div>
+
+      <div class="stage-timeline">
+
+        <div class="stage-block">
+          <div class="stage-num-col"><div class="stage-num">1</div><div class="stage-line"></div></div>
+          <div class="stage-content">
+            <h4 class="stage-name">Attention</h4>
+            <p class="stage-tagline">A 60/20/20 content mix</p>
+            <div class="table-wrap">
+              <table>
+                <tr><th>Type</th><th>Share</th><th>Example</th></tr>
+                <tr><td>Authority</td><td>60%</td><td>"You don't need another morning routine. You need this." Belief-break: "Most women think they'll feel peaceful once life gets easier. I've found the opposite, the women who feel the most peace aren't waiting for calm."</td></tr>
+                <tr><td>Story</td><td>20%</td><td>Origin: "I didn't create this because I read another neuroscience paper. I created this because..." Behind the scenes: which day is hardest, why one day is only nine minutes long, a real transformation.</td></tr>
+                <tr><td>Invitation</td><td>20%</td><td>Identity: "After seven days, I don't want you to say 'I learned a lot.' I want you to say..." This-is-for: "This is for every woman who's said 'I've got it, I just can't switch off.'"</td></tr>
+              </table>
+            </div>
+            <div class="stage-goal-box"><strong>Stage goal:</strong> she feels both understood and genuinely curious about the challenge itself, not just about you.</div>
+            <p class="stage-signals">saves, shares, profile visits</p>
+          </div>
+        </div>
+
+        <div class="stage-block">
+          <div class="stage-num-col"><div class="stage-num">2</div><div class="stage-line"></div></div>
+          <div class="stage-content">
+            <h4 class="stage-name">Entry &amp; Conversion</h4>
+            <p class="stage-tagline">The same moment, this is a direct-purchase funnel</p>
+            <p class="stage-desc">No ManyChat step first. The post links straight to a checkout page, since this is a paid cart funnel, not a free lead magnet.</p>
+            <div class="sub-block"><h5>Checkout</h5><p><strong>Core:</strong> the challenge, £14. <strong>Order bump:</strong> Empowered Boundaries Masterclass, £9.99.</p></div>
+            <div class="stage-goal-box"><strong>Stage goal:</strong> a fast, low-friction yes, with one additional yes offered at the same moment.</div>
+            <p class="stage-signals">purchases, order bump take rate</p>
+          </div>
+        </div>
+
+        <div class="stage-block">
+          <div class="stage-num-col"><div class="stage-num">3</div><div class="stage-line"></div></div>
+          <div class="stage-content">
+            <h4 class="stage-name">Trust</h4>
+            <p class="stage-tagline">Seven days, delivered daily by email</p>
+            <div class="table-wrap">
+              <table>
+                <tr><th>Day</th><th>Content</th><th>Action item</th></tr>
+                <tr><td>1</td><td>Sets the frame, why this exists, what shifts by day 7</td><td>One small, immediate action</td></tr>
+                <tr><td>2</td><td>Building</td><td>Daily action</td></tr>
+                <tr><td>3</td><td>Named to her in advance as the day most people hit real resistance</td><td>Daily action</td></tr>
+                <tr><td>4</td><td>Building</td><td>Daily action</td></tr>
+                <tr><td>5</td><td>Deepening, a testimonial or transformation story fits naturally here</td><td>Daily action</td></tr>
+                <tr><td>6</td><td>Deepening</td><td>Daily action</td></tr>
+                <tr><td>7</td><td>Closes the arc, recaps the one shift that mattered most</td><td>Final reflection, sets up the next stage</td></tr>
+              </table>
+            </div>
+            <div class="stage-goal-box"><strong>Stage goal:</strong> seven consecutive days of real, felt value, so day 7's offer lands on proof, not promise.</div>
+            <p class="stage-signals">daily opens, action items completed</p>
+          </div>
+        </div>
+
+        <div class="stage-block">
+          <div class="stage-num-col"><div class="stage-num">4</div><div class="stage-line"></div></div>
+          <div class="stage-content">
+            <h4 class="stage-name">Ascension</h4>
+            <p class="stage-tagline">Day 7 into Becoming Aligned, then eight weeks, then a graduate path to Frequency</p>
+
+            <div class="sub-block"><h5>The day 7 close</h5><p>Name the one true shift the week gave her, name what's still unresolved underneath it, then present Becoming Aligned as the eight-week place that rebuilds the foundation properly, not just samples it.</p></div>
+
+            <div class="sub-block"><h5>Becoming Aligned itself</h5><p>Eight weeks, £599, sold on its own, no upsell during the program. Deliberately left alone so the relationship stays clean until she's actually finished the work.</p></div>
+
+            <div class="sub-block">
+              <h5>The transition sequence into Frequency, three touches</h5>
+              <p><strong>Touch 1, end of week 8:</strong> no offer yet. A genuine, reflective ask, "What's actually different for you now that wasn't true when you started?" Her own answer becomes the proof point the offer is built on.</p>
+              <p><strong>Touch 2, day 3:</strong> if she replied, the offer opens with her own words quoted back to her. If she didn't, a version built on the program's stated promise instead. Then the offer itself: because she's completed Becoming Aligned, Frequency is available to her at a graduate rate, open for 14 days from her week-8 finish date, a real window tied to the fact that she just finished, not manufactured urgency.</p>
+              <p><strong>Touch 3, day 10, if no response:</strong> one direct, plainer close. What Frequency actually is, week to week. The graduate rate restated once, clearly, with the actual close date named, since the window ends on day 14.</p>
+              <p style="font-size:.88rem; color:#8b897f;">The window closes 14 days after her week-8 finish date, whichever day that lands on for her individually, not a fixed calendar date shared across everyone.</p>
+            </div>
+
+            <div class="stage-goal-box"><strong>Stage goal:</strong> the ascension into Frequency is sold on a demonstrated result, not a hoped-for one.</div>
+            <p class="stage-signals">Becoming Aligned purchases, week-8 replies, Frequency applications</p>
+          </div>
+        </div>
+
+        <div class="stage-block">
+          <div class="stage-num-col"><div class="stage-num">5</div></div>
+          <div class="stage-content">
+            <h4 class="stage-name">Retention</h4>
+            <p class="stage-tagline">After the window closes</p>
+            <p class="stage-desc">If she doesn't take the graduate offer in that window, she isn't dropped. She moves into the same ongoing, Frequency-specific nurture track as Funnel 1's Feminine-Fire-only branch, at full price from there, since the graduate rate belongs to that specific moment, not a standing discount.</p>
+            <div class="stage-goal-box"><strong>Stage goal:</strong> the door to Frequency stays open, just without the graduate pricing attached indefinitely.</div>
+            <p class="stage-signals">segment engagement, later Frequency applications</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section id="closing-ladder">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Your complete value ladder</h2>
+      <p>Two funnels, everything else folded in as a bonus or an order bump.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="ladder-table">
+        <tr><th>Funnel</th><th>Offer</th><th>Price</th></tr>
+        <tr><td>Funnel 1</td><td>Low-leverage freebie</td><td>Free</td></tr>
+        <tr><td>Funnel 1, order bump</td><td>10 Steps to Self Belief</td><td>£29</td></tr>
+        <tr><td>Funnel 1</td><td>Overwhelm to Overflow</td><td>Free</td></tr>
+        <tr><td>Funnel 1</td><td>Awaken Your Feminine Fire, stacked with Turned On and Turned Up as a bonus</td><td>£222</td></tr>
+        <tr><td>Funnel 1</td><td>1:1 session</td><td>£250</td></tr>
+        <tr><td>Funnel 2</td><td>The 7-day challenge</td><td>£14</td></tr>
+        <tr><td>Funnel 2, order bump</td><td>Empowered Boundaries Masterclass</td><td>£9.99</td></tr>
+        <tr><td>Funnel 2</td><td>Becoming Aligned</td><td>£599</td></tr>
+        <tr><td>Both funnels</td><td>The Frequency</td><td>£2,000 / 6mo &middot; £3,500 / 12mo, included free for Funnel 1's 1:1 takers, at a graduate rate for Funnel 2's Becoming Aligned completers</td></tr>
+        <tr><td class="ladder-parked">Held for later</td><td class="ladder-parked">Turned On and Turned Up as its own funnel</td><td class="ladder-parked">Currently a bonus inside Funnel 1</td></tr>
+        <tr><td class="ladder-parked">Held for later</td><td class="ladder-parked">YouTube channel</td><td class="ladder-parked">Supporting content only</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<section class="closing">
+  <div class="wrap">
+    <span class="eyebrow">Where to go from here</span>
+    <h2>You have more built than most people starting this work</h2>
+    <p>Three complete, distinct paths into your business, each matched to a different level of trust, all converging on the same destination. A signature framework worth naming out loud. Testimonials most coaches would envy. The foundation isn't thin. It's scattered, and scattered is a much faster fix than empty.</p>
+    <p>From here, there's real ground still ahead: turning this map into live automations, writing the email copy in your voice, rebuilding your bio and sales pages, and eventually paid traffic once the organic system is proven.</p>
+    <p>If you'd rather be guided through this than figure it out alone, that's what a retainer with me looks like: walking this map from paper to live with you, one piece at a time.</p>
+    <a href="https://portal.antonia2point0.com/public/form/view/67dcb8e6e97ade003a82cb36?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio" class="cta">Apply to work together</a>
+  </div>
+</section>
+
+<footer>Antonia 2.0 &middot; Digital Business Services &middot; The Funnel Girl</footer>
+
+</body>
+</html>
